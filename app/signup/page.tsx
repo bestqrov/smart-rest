@@ -62,9 +62,6 @@ const D = {
   stat_restaurants: { ar: 'مطعم نشط', fr: 'restaurants actifs', en: 'active restaurants', es: 'restaurantes activos' },
   stat_countries:   { ar: 'دولة', fr: 'pays', en: 'countries', es: 'países' },
   stat_uptime:      { ar: 'وقت تشغيل', fr: 'disponibilité', en: 'uptime', es: 'disponibilidad' },
-  quote_text:       { ar: 'في أقل من ساعة كان كل شيء شغّال — طلبات، مطبخ، إدارة موظفين وإحصاءات. الإيرادات ارتفعت 25% الشهر الأول لأننا توقفنا عن خسارة الطلبات.', fr: "En moins d'une heure, toute l'opération était en ligne — commandes, cuisine, gestion du staff et analytics. Les revenus ont augmenté de 25% le premier mois.", en: 'In under an hour the entire operation was live — orders, kitchen, staff management and analytics. Revenue went up 25% the first month because we stopped losing orders.', es: 'En menos de una hora toda la operación estaba en línea — pedidos, cocina, personal y analíticas. Los ingresos subieron 25% el primer mes porque dejamos de perder pedidos.' },
-  quote_author:     { ar: 'مديرة كافي لاتيه، أكادير', fr: 'Directrice, Café Latte — Agadir', en: 'Manager, Café Latte — Agadir', es: 'Directora, Café Latte — Agadir' },
-  quote_name:       { ar: 'فاطمة بوزيدي', fr: 'Fatima Bouzidi', en: 'Fatima Bouzidi', es: 'Fatima Bouzidi' },
   step_label:       { ar: 'التسجيل', fr: 'Inscription', en: 'Sign up', es: 'Registro' },
 } as const
 
@@ -308,14 +305,9 @@ function SignupInner() {
             ))}
           </ul>
 
-          {/* Testimonial */}
-          <div className="mt-5 bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm">
-            <div className="text-yellow-400 text-xs mb-1.5" dir="ltr">★★★★★</div>
-            <p className="text-blue-50 text-xs leading-relaxed italic mb-2.5 line-clamp-3">
-              &ldquo;{tx('quote_text', lang)}&rdquo;
-            </p>
-            <p className="text-white text-xs font-bold">{tx('quote_name', lang)}</p>
-            <p className="text-blue-300 text-[11px]">{tx('quote_author', lang)}</p>
+          {/* Product preview */}
+          <div className="mt-5 max-w-sm rounded-xl overflow-hidden border border-white/10 shadow-lg">
+            <Image src="/assets/smartrest.png" alt="Smart Resto" width={1400} height={900} className="w-full h-auto object-cover" unoptimized />
           </div>
         </div>
 
