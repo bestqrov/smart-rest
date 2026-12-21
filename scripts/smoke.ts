@@ -1,4 +1,3 @@
-import fetch from 'node-fetch'
 import { io } from 'socket.io-client'
 import jwt from 'jsonwebtoken'
 

@@ -6,7 +6,6 @@
 import dotenv from 'dotenv'
 dotenv.config()   // load .env so JWT_SECRET + SUPERADMIN_SECRET match the server
 
-import fetch from 'node-fetch'
 import jwt from 'jsonwebtoken'
 
 const SERVER        = process.env.SERVER_URL        || 'http://localhost:4000'

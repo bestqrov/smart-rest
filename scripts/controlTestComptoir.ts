@@ -18,7 +18,6 @@
 import dotenv from 'dotenv'
 dotenv.config()
 
-import fetch from 'node-fetch'
 import jwt from 'jsonwebtoken'
 import prisma from '../src/prisma'
 import { runShiftOvertimeLock } from '../src/cron/shiftOvertimeLock'
