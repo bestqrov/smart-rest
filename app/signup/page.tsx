@@ -57,7 +57,7 @@ const D = {
   feat_menu:        { ar: 'قائمة رقمية عبر QR بدون تطبيق', fr: 'Menu numérique QR, sans application', en: 'QR digital menu, no app needed', es: 'Menú digital QR, sin app' },
   feat_ai:          { ar: 'رؤى ذكاء اصطناعي يومية لعملك', fr: 'Analyses IA quotidiennes de votre activité', en: 'Daily AI insights for your business', es: 'Análisis de IA diarios para tu negocio' },
   feat_ops:         { ar: 'إدارة الطلبات والمطبخ والموظفين', fr: 'Gestion commandes, cuisine & équipe', en: 'Orders, kitchen & staff management', es: 'Gestión de pedidos, cocina y personal' },
-  feat_marketing:   { ar: 'تسويق تلقائي عبر واتساب وSocial', fr: 'Marketing automatisé WhatsApp & réseaux', en: 'Automated WhatsApp & social marketing', es: 'Marketing automático WhatsApp y redes' },
+  feat_marketing:   { ar: 'تسويق تلقائي عبر Social والواتساب', fr: 'Marketing automatisé WhatsApp & réseaux', en: 'Automated WhatsApp & social marketing', es: 'Marketing automático WhatsApp y redes' },
   trust_bar:        { ar: 'موثوق من طرف مطاعم في أفريقيا والخليج وأوروبا', fr: 'Utilisé par des restaurants en Afrique, GCC et Europe', en: 'Trusted by restaurants across Africa, GCC and Europe', es: 'Usado por restaurantes en África, Golfo y Europa' },
   stat_restaurants: { ar: 'مطعم نشط', fr: 'restaurants actifs', en: 'active restaurants', es: 'restaurantes activos' },
   stat_countries:   { ar: 'دولة', fr: 'pays', en: 'countries', es: 'países' },
