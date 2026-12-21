@@ -21,6 +21,10 @@ import { useEffect, useState, useCallback, Suspense } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
+import { Cairo } from 'next/font/google'
+import { QrCode, Sparkles, ChefHat, Megaphone, Check, Clock, Gift, Languages } from 'lucide-react'
+
+const cairo = Cairo({ subsets: ['arabic', 'latin'], weight: ['600', '700', '800'] })
 
 // ─── i18n (client-side subset) ────────────────────────────────────────────────
 
@@ -58,11 +62,15 @@ const D = {
   feat_ai:          { ar: 'رؤى ذكاء اصطناعي يومية لعملك', fr: 'Analyses IA quotidiennes de votre activité', en: 'Daily AI insights for your business', es: 'Análisis de IA diarios para tu negocio' },
   feat_ops:         { ar: 'إدارة الطلبات والمطبخ والموظفين', fr: 'Gestion commandes, cuisine & équipe', en: 'Orders, kitchen & staff management', es: 'Gestión de pedidos, cocina y personal' },
   feat_marketing:   { ar: 'تسويق تلقائي عبر Social والواتساب', fr: 'Marketing automatisé WhatsApp & réseaux', en: 'Automated WhatsApp & social marketing', es: 'Marketing automático WhatsApp y redes' },
-  trust_bar:        { ar: 'موثوق من طرف مطاعم في أفريقيا والخليج وأوروبا', fr: 'Utilisé par des restaurants en Afrique, GCC et Europe', en: 'Trusted by restaurants across Africa, GCC and Europe', es: 'Usado por restaurantes en África, Golfo y Europa' },
-  stat_restaurants: { ar: 'مطعم نشط', fr: 'restaurants actifs', en: 'active restaurants', es: 'restaurantes activos' },
-  stat_countries:   { ar: 'دولة', fr: 'pays', en: 'countries', es: 'países' },
-  stat_uptime:      { ar: 'وقت تشغيل', fr: 'disponibilité', en: 'uptime', es: 'disponibilidad' },
-  step_label:       { ar: 'التسجيل', fr: 'Inscription', en: 'Sign up', es: 'Registro' },
+  hero_pill:        { ar: 'تجربة مجانية 7 أيام', fr: 'Essai gratuit 7 jours', en: '7-day free trial', es: 'Prueba gratis 7 días' },
+  kpi_setup:        { ar: 'دقائق للإطلاق', fr: 'min pour démarrer', en: 'min to go live', es: 'min para empezar' },
+  kpi_trial:        { ar: 'أيام مجانية', fr: 'jours gratuits', en: 'free days', es: 'días gratis' },
+  kpi_langs:        { ar: 'لغات مدعومة', fr: 'langues', en: 'languages', es: 'idiomas' },
+  next_title:       { ar: 'ماذا يحدث بعد التسجيل؟', fr: 'Et ensuite ?', en: 'What happens next?', es: '¿Qué sigue?' },
+  next_1:           { ar: 'تصلك رسالة بالرابط على بريدك', fr: 'Vous recevez un lien par e-mail', en: 'You get a sign-in link by email', es: 'Recibes un enlace por correo' },
+  next_2:           { ar: 'نجهّز لك قائمتك ومطبخك تلقائياً', fr: 'Votre menu et cuisine se configurent', en: 'Your menu and kitchen get set up', es: 'Se configura tu menú y cocina' },
+  next_3:           { ar: 'تستقبل أول طلب عبر QR', fr: 'Vous recevez la 1ʳᵉ commande QR', en: 'You take your first QR order', es: 'Recibes tu primer pedido QR' },
+  step_label:       { ar: 'الخطوة 1 من 2', fr: 'Étape 1 sur 2', en: 'Step 1 of 2', es: 'Paso 1 de 2' },
 } as const
 
 type Key = keyof typeof D
@@ -258,81 +266,93 @@ function SignupInner() {
 
   // ── Registration form ────────────────────────────────────────────────────────
 
-  const FEATURES: { key: Key; icon: string }[] = [
-    { key: 'feat_menu',      icon: '📱' },
-    { key: 'feat_ai',        icon: '🧠' },
-    { key: 'feat_ops',       icon: '🍳' },
-    { key: 'feat_marketing', icon: '📣' },
+  const FEATURES: { key: Key; Icon: typeof QrCode }[] = [
+    { key: 'feat_menu',      Icon: QrCode },
+    { key: 'feat_ai',        Icon: Sparkles },
+    { key: 'feat_ops',       Icon: ChefHat },
+    { key: 'feat_marketing', Icon: Megaphone },
   ]
+  const KPIS: { value: string; key: Key; Icon: typeof QrCode }[] = [
+    { value: '2',  key: 'kpi_setup', Icon: Clock },
+    { value: '7',  key: 'kpi_trial', Icon: Gift },
+    { value: '4',  key: 'kpi_langs', Icon: Languages },
+  ]
+  const headFont = isRTL ? cairo.className : ''
 
   return (
     <div className="h-screen lg:flex overflow-hidden" dir={dir}>
 
       {/* ── Left panel — brand / benefits (hidden on mobile) ──────────────────── */}
-      <aside className="hidden lg:flex lg:w-[44%] xl:w-[40%] h-screen relative flex-col justify-between bg-gradient-to-br from-blue-950 via-indigo-900 to-slate-900 px-10 py-8 overflow-hidden">
-        {/* Decorative pattern */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.04]"
-          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%23ffffff'/%3E%3C/svg%3E")` }}
-        />
-        <div className="absolute -top-20 -end-20 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/3 -start-24 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-28 -end-10 w-80 h-80 bg-indigo-400/10 rounded-full blur-3xl pointer-events-none" />
+      <aside className="hidden lg:flex lg:w-[46%] xl:w-[44%] h-screen relative flex-col bg-slate-950 overflow-hidden">
+        {/* Background: fine grid + two soft brand glows */}
+        <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
+          style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '44px 44px', maskImage: 'radial-gradient(ellipse at 30% 20%, #000 20%, transparent 70%)', WebkitMaskImage: 'radial-gradient(ellipse at 30% 20%, #000 20%, transparent 70%)' }} />
+        <div className="absolute -top-40 -start-32 w-[520px] h-[520px] rounded-full bg-blue-600/25 blur-[120px] pointer-events-none" />
+        <div className="absolute -bottom-48 -end-24 w-[460px] h-[460px] rounded-full bg-indigo-500/20 blur-[120px] pointer-events-none" />
 
-        {/* Brand */}
-        <Link href="/landing" className="relative flex items-center gap-2.5 shrink-0">
-          <Image src={logoUrl} alt="Smart Resto" width={36} height={36} className="rounded-lg shadow-lg object-contain" unoptimized />
-          <div className="flex flex-col leading-tight">
-            <span className="text-white text-base font-extrabold">Smart Resto</span>
-            <span className="text-blue-300 text-[11px] leading-tight max-w-[220px]">{tx('brand_tagline', lang)}</span>
+        <div className="relative flex flex-col h-full px-10 xl:px-14 pt-8">
+          {/* Brand */}
+          <Link href="/landing" className="flex items-center gap-2.5 shrink-0 w-fit">
+            <Image src={logoUrl} alt="Smart Resto" width={34} height={34} className="rounded-lg object-contain" unoptimized />
+            <span className="text-white text-[15px] font-bold tracking-tight">Smart Resto</span>
+          </Link>
+
+          {/* Copy */}
+          <div className="mt-10 xl:mt-14 shrink-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-[12px] font-semibold text-blue-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              {tx('hero_pill', lang)}
+            </span>
+            <h2 className={`${headFont} mt-5 text-[28px] xl:text-[34px] font-extrabold text-white leading-[1.25] tracking-tight max-w-lg`}>
+              {tx('hero_headline', lang)}
+            </h2>
+            <p className="mt-3 text-slate-400 text-[15px] leading-relaxed max-w-md">
+              {tx('hero_sub', lang)}
+            </p>
+
+            <ul className="mt-7 grid grid-cols-2 gap-x-5 gap-y-3.5 max-w-lg">
+              {FEATURES.map(({ key, Icon }) => (
+                <li key={key} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 flex items-center justify-center w-7 h-7 rounded-lg bg-white/[0.06] ring-1 ring-white/10 shrink-0">
+                    <Icon className="w-3.5 h-3.5 text-blue-300" strokeWidth={2.2} />
+                  </span>
+                  <span className="text-slate-200 text-[13px] leading-snug font-medium">{tx(key, lang)}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </Link>
 
-        {/* Headline + features */}
-        <div className="relative min-h-0">
-          <h2 className="text-2xl xl:text-3xl font-extrabold text-white leading-tight mb-3">
-            {tx('hero_headline', lang)}
-          </h2>
-          <p className="text-blue-200/90 text-sm leading-relaxed mb-5 max-w-md">
-            {tx('hero_sub', lang)}
-          </p>
-
-          <ul className="space-y-2.5">
-            {FEATURES.map(f => (
-              <li key={f.key} className="flex items-center gap-2.5">
-                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 text-base shrink-0">{f.icon}</span>
-                <span className="text-blue-50 text-sm font-medium">{tx(f.key, lang)}</span>
-              </li>
+          {/* KPIs — product facts, not vanity numbers */}
+          <div className="mt-8 grid grid-cols-3 max-w-lg rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm divide-x divide-white/10 rtl:divide-x-reverse shrink-0">
+            {KPIS.map(({ value, key, Icon }) => (
+              <div key={key} className="px-4 py-3">
+                <div className="flex items-center gap-1.5 text-white">
+                  <Icon className="w-3.5 h-3.5 text-blue-300" />
+                  <span className="text-xl font-extrabold tabular-nums">{value}</span>
+                </div>
+                <div className="text-slate-400 text-[11px] mt-0.5">{tx(key, lang)}</div>
+              </div>
             ))}
-          </ul>
-
-          {/* Product preview */}
-          <div className="mt-5 max-w-sm rounded-xl overflow-hidden border border-white/10 shadow-lg">
-            <Image src="/assets/smartrest.png" alt="Smart Resto" width={1400} height={900} className="w-full h-auto object-cover" unoptimized />
           </div>
-        </div>
 
-        {/* Stats + trust bar */}
-        <div className="relative shrink-0 mt-8">
-          <div className="grid grid-cols-3 gap-4 mb-3">
-            <div>
-              <div className="text-white text-xl font-extrabold">500+</div>
-              <div className="text-blue-300 text-[11px]">{tx('stat_restaurants', lang)}</div>
+          {/* Product preview — browser frame bleeding off the bottom edge */}
+          <div className="relative mt-8 flex-1 min-h-0">
+            <div className="absolute inset-x-0 top-0 rounded-t-xl overflow-hidden border border-white/10 border-b-0 bg-slate-900 shadow-[0_-20px_60px_-20px_rgba(59,130,246,0.45)]">
+              <div className="flex items-center gap-1.5 px-3 h-7 bg-slate-800/80 border-b border-white/5" dir="ltr">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                <span className="ms-3 h-4 flex-1 max-w-[200px] rounded bg-white/5 text-[9px] text-slate-500 flex items-center px-2">smartrestau.com/admin</span>
+              </div>
+              <Image src="/assets/smartrest.png" alt="Smart Resto dashboard" width={1400} height={900} className="w-full h-auto object-cover object-top" unoptimized />
             </div>
-            <div>
-              <div className="text-white text-xl font-extrabold">6+</div>
-              <div className="text-blue-300 text-[11px]">{tx('stat_countries', lang)}</div>
-            </div>
-            <div>
-              <div className="text-white text-xl font-extrabold">99.9%</div>
-              <div className="text-blue-300 text-[11px]">{tx('stat_uptime', lang)}</div>
-            </div>
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950 to-transparent pointer-events-none" />
           </div>
-          <p className="text-blue-400/70 text-[11px]">{tx('trust_bar', lang)}</p>
         </div>
       </aside>
 
       {/* ── Right panel — form ─────────────────────────────────────────────────── */}
-      <main className="flex-1 flex flex-col h-screen overflow-y-auto bg-gradient-to-b from-blue-50/40 via-white to-white">
+      <main className="flex-1 flex flex-col h-screen overflow-y-auto bg-white">
         {/* Top bar */}
         <div className="flex items-center justify-between px-6 sm:px-10 lg:px-14 pt-5 lg:pt-6 shrink-0">
           <Link href="/landing" className="flex items-center gap-2 lg:hidden">
@@ -369,10 +389,10 @@ function SignupInner() {
           <div className="w-full max-w-md">
 
             <div className="mb-6">
-              <span className="inline-block text-[11px] font-bold tracking-wide uppercase text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full mb-2">
+              <span className="inline-block text-[12px] font-semibold text-blue-600 mb-2">
                 {tx('step_label', lang)}
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{tx('page_title', lang)}</h1>
+              <h1 className={`${headFont} text-[28px] sm:text-[32px] font-extrabold text-slate-900 tracking-tight`}>{tx('page_title', lang)}</h1>
               <p className="text-gray-500 text-sm mt-1">{tx('page_subtitle', lang)}</p>
             </div>
 
@@ -405,7 +425,7 @@ function SignupInner() {
                   placeholder={tx('ph_name', lang)}
                   required
                   autoFocus
-                  className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 text-gray-900 text-base placeholder-gray-400 transition-shadow"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-slate-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 text-slate-900 text-[15px] placeholder-slate-400 transition"
                 />
               </div>
 
@@ -420,7 +440,7 @@ function SignupInner() {
                   placeholder={tx('ph_email', lang)}
                   required
                   dir="ltr"
-                  className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 text-gray-900 text-base placeholder-gray-400 transition-shadow"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-slate-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 text-slate-900 text-[15px] placeholder-slate-400 transition"
                 />
                 <p className="text-xs text-gray-400 mt-1.5">{tx('email_hint', lang)}</p>
               </div>
@@ -463,7 +483,7 @@ function SignupInner() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-2xl font-extrabold text-white text-base transition-all active:scale-[0.98] disabled:opacity-60 bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 shadow-lg shadow-blue-200/60"
+                className="w-full py-3.5 rounded-xl font-bold text-white text-[15px] transition-all active:scale-[0.99] disabled:opacity-60 bg-blue-600 hover:bg-blue-700 shadow-sm shadow-blue-600/30 ring-1 ring-inset ring-white/10"
               >
                 {loading ? tx('btn_sending', lang) : tx('btn_send', lang)}
               </button>
@@ -478,11 +498,27 @@ function SignupInner() {
 
             </form>
 
-            {/* Trust badges */}
-            <div className="mt-4 pt-3 border-t border-gray-100 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-gray-400">
-              <span>{tx('badge_card', lang)}</span>
-              <span>{tx('badge_trial', lang)}</span>
-              <span>{tx('badge_cancel', lang)}</span>
+            {/* Trust row */}
+            <div className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[12px] text-slate-500">
+              {(['badge_card', 'badge_trial', 'badge_cancel'] as Key[]).map(k => (
+                <span key={k} className="inline-flex items-center gap-1">
+                  <Check className="w-3.5 h-3.5 text-emerald-500" strokeWidth={3} />
+                  {tx(k, lang).replace(/^✓\s*/, '')}
+                </span>
+              ))}
+            </div>
+
+            {/* What happens next */}
+            <div className="mt-6 rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+              <p className="text-[12px] font-semibold text-slate-700 mb-3">{tx('next_title', lang)}</p>
+              <ol className="space-y-2.5">
+                {(['next_1', 'next_2', 'next_3'] as Key[]).map((k, i) => (
+                  <li key={k} className="flex items-center gap-2.5 text-[13px] text-slate-600">
+                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-white ring-1 ring-slate-200 text-[11px] font-bold text-blue-600 shrink-0">{i + 1}</span>
+                    {tx(k, lang)}
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
