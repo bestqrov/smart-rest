@@ -897,11 +897,8 @@ export default function LandingPage() {
 
           {/* Desktop nav links */}
           <div className="hidden lg:flex items-center gap-5 text-[13px] font-medium" style={{ color: 'var(--ctm)' }}>
-            <a href="#who"      className="whitespace-nowrap transition-colors hover:opacity-100" style={{ color: 'var(--ctm)' }} onMouseEnter={e => (e.currentTarget.style.color = 'var(--ca)')} onMouseLeave={e => (e.currentTarget.style.color = 'var(--ctm)')}>{t('whoLabel')}</a>
-            <a href="#platform" className="whitespace-nowrap transition-colors" style={{ color: 'var(--ctm)' }} onMouseEnter={e => (e.currentTarget.style.color = 'var(--ca)')} onMouseLeave={e => (e.currentTarget.style.color = 'var(--ctm)')}>{t('architectureLabel')}</a>
             <a href="#features" className="whitespace-nowrap transition-colors" style={{ color: 'var(--ctm)' }} onMouseEnter={e => (e.currentTarget.style.color = 'var(--ca)')} onMouseLeave={e => (e.currentTarget.style.color = 'var(--ctm)')}>{t('featLabel')}</a>
             <a href="#business-types" className="whitespace-nowrap transition-colors" style={{ color: 'var(--ctm)' }} onMouseEnter={e => (e.currentTarget.style.color = 'var(--ca)')} onMouseLeave={e => (e.currentTarget.style.color = 'var(--ctm)')}>{t('businessTypesLabel')}</a>
-            <a href="#how"      className="whitespace-nowrap transition-colors" style={{ color: 'var(--ctm)' }} onMouseEnter={e => (e.currentTarget.style.color = 'var(--ca)')} onMouseLeave={e => (e.currentTarget.style.color = 'var(--ctm)')}>{t('howLabel')}</a>
             <a href="#pricing"  className="whitespace-nowrap transition-colors" style={{ color: 'var(--ctm)' }} onMouseEnter={e => (e.currentTarget.style.color = 'var(--ca)')} onMouseLeave={e => (e.currentTarget.style.color = 'var(--ctm)')}>{t('pricingLabel')}</a>
             <a href="#contact"  className="whitespace-nowrap transition-colors" style={{ color: 'var(--ctm)' }} onMouseEnter={e => (e.currentTarget.style.color = 'var(--ca)')} onMouseLeave={e => (e.currentTarget.style.color = 'var(--ctm)')}>{t('contactLabel')}</a>
           </div>
@@ -942,7 +939,7 @@ export default function LandingPage() {
 
         {mobileMenuOpen && (
           <div className="lg:hidden border-t px-4 py-4 space-y-3" style={{ background: 'var(--cs)', borderColor: 'var(--cbr)' }}>
-            {[['#who', t('whoLabel')], ['#platform', t('architectureLabel')], ['#features', t('featLabel')], ['#business-types', t('businessTypesLabel')], ['#how', t('howLabel')], ['#pricing', t('pricingLabel')], ['#contact', t('contactLabel')]].map(([href, label]) => (
+            {[['#features', t('featLabel')], ['#business-types', t('businessTypesLabel')], ['#pricing', t('pricingLabel')], ['#contact', t('contactLabel')]].map(([href, label]) => (
               <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="block font-medium py-1.5" style={{ color: 'var(--ct)' }}>{label}</a>
             ))}
             {/* Theme switcher (mobile) */}
