@@ -312,7 +312,7 @@ function SignupInner() {
         </div>
 
         {/* Stats + trust bar */}
-        <div className="relative shrink-0">
+        <div className="relative shrink-0 mt-8">
           <div className="grid grid-cols-3 gap-4 mb-3">
             <div>
               <div className="text-white text-xl font-extrabold">500+</div>
