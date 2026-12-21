@@ -52,7 +52,7 @@ const D = {
   err_network:      { ar: 'خطأ في الشبكة. حاول مجدداً.', fr: 'Erreur réseau. Réessayez.', en: 'Network error. Please try again.', es: 'Error de red. Inténtalo de nuevo.' },
 
   // Left panel (split-screen)
-  hero_headline:    { ar: 'شغّل مطعمك بذكاء اصطناعي', fr: 'Pilotez votre restaurant avec l\'IA', en: 'Run your restaurant with AI', es: 'Gestiona tu restaurante con IA' },
+  hero_headline:    { ar: 'شغّل مطعمك بآخر ما جاد به الذكاء الاصطناعي', fr: 'Pilotez votre restaurant avec l\'IA', en: 'Run your restaurant with AI', es: 'Gestiona tu restaurante con IA' },
   hero_sub:         { ar: 'القوائم، الطلبات، المخزون، التسويق والموظفون — كل شيء في منصة واحدة.', fr: 'Menus, commandes, stock, marketing et équipe — tout sur une seule plateforme.', en: 'Menus, orders, inventory, marketing and staff — all on one platform.', es: 'Menús, pedidos, stock, marketing y personal — todo en una plataforma.' },
   feat_menu:        { ar: 'قائمة رقمية عبر QR بدون تطبيق', fr: 'Menu numérique QR, sans application', en: 'QR digital menu, no app needed', es: 'Menú digital QR, sin app' },
   feat_ai:          { ar: 'رؤى ذكاء اصطناعي يومية لعملك', fr: 'Analyses IA quotidiennes de votre activité', en: 'Daily AI insights for your business', es: 'Análisis de IA diarios para tu negocio' },
