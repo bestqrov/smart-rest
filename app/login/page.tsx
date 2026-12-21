@@ -314,7 +314,7 @@ export default function LoginPage() {
             <span className="text-white text-[15px] font-bold tracking-tight">Smart Resto</span>
           </Link>
 
-          <div className="mt-10 xl:mt-14 shrink-0">
+          <div className="mt-6 shrink-0">
             <h2 className={`${headFont} text-[28px] xl:text-[34px] font-extrabold text-white leading-[1.25] tracking-tight max-w-lg`}>
               {t('tagline')}
             </h2>
@@ -352,7 +352,7 @@ export default function LoginPage() {
           </div>
 
           {/* Product preview */}
-          <div className="relative mt-10 flex-1 min-h-0">
+          <div className="relative mt-6 flex-1 min-h-0">
             <div className="absolute inset-x-0 top-0 bottom-0 rounded-t-xl overflow-hidden border border-white/10 border-b-0 bg-slate-900 shadow-[0_-20px_60px_-20px_rgba(59,130,246,0.45)]">
               <div className="flex items-center gap-1.5 px-3 h-7 bg-slate-800/80 border-b border-white/5" dir="ltr">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
