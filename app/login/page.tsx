@@ -4,13 +4,21 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Cairo } from 'next/font/google'
+import DashboardPreview from '@/src/components/auth/DashboardPreview'
 import { Loader2, Mail, Lock, ArrowRight, Eye, EyeOff, Crown, Send, CheckCircle, AlertCircle } from 'lucide-react'
 
 type Lang = 'en' | 'fr' | 'ar'
 
+const cairo = Cairo({ subsets: ['arabic', 'latin'], weight: ['600', '700', '800'] })
+
+const BRAND_BG = 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)'
+const BRAND_MASK = 'radial-gradient(ellipse at 30% 20%, #000 20%, transparent 70%)'
+const INPUT = 'w-full rounded-xl border border-slate-200 bg-slate-50/60 hover:border-slate-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 text-slate-900 text-[15px] placeholder-slate-400 py-3 transition'
+
 const T: Record<Lang, Record<string, string>> = {
   en: {
-    tagline: 'The Business OS for Food & Hospitality',
+    tagline: 'The smart operating system for restaurants & cafés',
     demoTitle: 'Try a live demo',
     demoSub: 'One click · No signup needed',
     adminTitle: 'Sign in to your account',
@@ -35,7 +43,7 @@ const T: Record<Lang, Record<string, string>> = {
     hint: 'Tip: use the magic link (forgot password) to sign in without a password',
   },
   fr: {
-    tagline: 'The Business OS for Food & Hospitality',
+    tagline: 'Le système intelligent pour restaurants et cafés',
     demoTitle: 'Essayer la démo en direct',
     demoSub: 'Un clic · Sans inscription',
     adminTitle: 'Connexion à votre compte',
@@ -60,7 +68,7 @@ const T: Record<Lang, Record<string, string>> = {
     hint: 'Astuce : utilisez le lien magique (mot de passe oublié) pour vous connecter sans mot de passe',
   },
   ar: {
-    tagline: 'The Business OS for Food & Hospitality',
+    tagline: 'النظام الذكي لتشغيل المطاعم والمقاهي',
     demoTitle: 'جرّب الديمو مباشرة',
     demoSub: 'نقرة واحدة · بدون تسجيل',
     adminTitle: 'تسجيل الدخول إلى حسابك',
@@ -95,14 +103,10 @@ const DEMO_ROLES = [
 const ICON_BG: Record<string, string> = {
   amber: 'bg-amber-500',
 }
-const CARD_RING: Record<string, string> = {
-  amber: 'ring-amber-500/20 hover:ring-amber-500/40',
-}
-
 const LANGS: { code: Lang; flag: string }[] = [
   { code: 'fr', flag: '🇫🇷' },
   { code: 'en', flag: '🇬🇧' },
-  { code: 'ar', flag: '🇸🇦' },
+  { code: 'ar', flag: '🇲🇦' },
 ]
 
 export default function LoginPage() {
@@ -247,38 +251,35 @@ export default function LoginPage() {
     }
   }
 
+  const headFont = isRtl ? cairo.className : ''
+
   // ── Language picker screen ────────────────────────────────────────────────
   if (!langPicked) {
     return (
-      <div className="min-h-screen bg-[#0a0a0f] flex flex-col items-center justify-center p-6">
-        {/* Logo */}
-        <div className="flex items-center gap-3 mb-10">
-          <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden">
-            <Image src="/assets/logo.png" alt="SmartRestau" width={40} height={40} className="object-contain" unoptimized />
-          </div>
-          <p className="font-black text-white text-xl">Smart<span className="text-emerald-400">Restau</span></p>
+      <div className="min-h-screen relative bg-slate-950 flex flex-col items-center justify-center p-6 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{ backgroundImage: BRAND_BG, backgroundSize: '44px 44px', maskImage: BRAND_MASK, WebkitMaskImage: BRAND_MASK }} />
+        <div className="absolute -top-40 -left-32 w-[520px] h-[520px] rounded-full bg-blue-600/25 blur-[120px] pointer-events-none" />
+        <div className="relative flex items-center gap-2.5 mb-10">
+          <span className="w-11 h-11 rounded-xl bg-white flex items-center justify-center overflow-hidden"><Image src="/assets/logo.png" alt="Smart Resto" width={36} height={36} className="object-contain" unoptimized /></span>
+          <p className="font-bold text-white text-xl tracking-tight">Smart Resto</p>
         </div>
-
-        {/* Prompt */}
-        <p className="text-gray-400 text-sm mb-8 text-center">
+        <p className="relative text-slate-400 text-sm mb-8 text-center">
           Choisissez votre langue · Choose your language · اختر لغتك
         </p>
-
-        {/* Language cards */}
-        <div className="flex flex-col gap-3 w-full max-w-xs">
+        <div className="relative flex flex-col gap-3 w-full max-w-xs">
           {[
+            { code: 'ar' as Lang, flag: '🇲🇦', label: 'العربية',   sub: 'المتابعة بالعربية'      },
             { code: 'fr' as Lang, flag: '🇫🇷', label: 'Français',  sub: 'Continuer en français' },
             { code: 'en' as Lang, flag: '🇬🇧', label: 'English',   sub: 'Continue in English'   },
-            { code: 'ar' as Lang, flag: '🇸🇦', label: 'العربية',   sub: 'المتابعة بالعربية'      },
           ].map(l => (
             <button key={l.code} onClick={() => pickLang(l.code)}
-              className="flex items-center gap-4 px-5 py-4 bg-white/4 hover:bg-white/8 border border-white/8 hover:border-emerald-500/40 rounded-2xl transition-all active:scale-[0.98] group text-left">
+              className="flex items-center gap-4 px-5 py-4 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 rounded-2xl transition-all active:scale-[0.98] group text-left">
               <span className="text-3xl">{l.flag}</span>
               <div>
                 <p className="text-white font-bold text-base leading-none">{l.label}</p>
-                <p className="text-gray-500 text-xs mt-1">{l.sub}</p>
+                <p className="text-slate-500 text-xs mt-1">{l.sub}</p>
               </div>
-              <span className="ml-auto text-gray-700 group-hover:text-emerald-400 transition-colors text-lg">→</span>
+              <ArrowRight className="ml-auto w-4 h-4 text-slate-600 group-hover:text-blue-400 transition-colors" />
             </button>
           ))}
         </div>
@@ -286,115 +287,129 @@ export default function LoginPage() {
     )
   }
 
+  const langPicker = (
+    <div className="flex gap-1.5">
+      {LANGS.map(l => (
+        <button key={l.code} type="button" onClick={() => { setLang(l.code); localStorage.setItem('login_lang', l.code) }}
+          aria-label={l.code}
+          className={`flex items-center justify-center w-8 h-8 rounded-lg text-sm border transition-all ${lang === l.code ? 'border-blue-400 bg-blue-50' : 'border-slate-200 hover:border-slate-300'}`}>
+          {l.flag}
+        </button>
+      ))}
+    </div>
+  )
+
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#0a0a0f] lg:grid lg:grid-cols-2">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen lg:h-screen lg:flex lg:overflow-hidden bg-white">
 
-      {/* ════════════════ LEFT — Branding + Demo ════════════════ */}
-      <div className="relative flex flex-col px-6 py-10 lg:px-12 overflow-hidden bg-[#0d0d14] border-b lg:border-b-0 lg:border-r border-white/5">
+      {/* ════════════════ Brand panel ════════════════ */}
+      <aside className="hidden lg:flex lg:w-[46%] xl:w-[44%] h-screen relative flex-col bg-slate-950 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{ backgroundImage: BRAND_BG, backgroundSize: '44px 44px', maskImage: BRAND_MASK, WebkitMaskImage: BRAND_MASK }} />
+        <div className="absolute -top-40 -start-32 w-[520px] h-[520px] rounded-full bg-blue-600/25 blur-[120px] pointer-events-none" />
+        <div className="absolute -bottom-48 -end-24 w-[460px] h-[460px] rounded-full bg-indigo-500/20 blur-[120px] pointer-events-none" />
 
-        {/* Background glow */}
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-emerald-950/30 rounded-full blur-[120px] pointer-events-none -translate-x-1/2 -translate-y-1/4" />
+        <div className="relative flex flex-col h-full px-10 xl:px-14 pt-8">
+          <Link href="/landing" className="flex items-center gap-2.5 shrink-0 w-fit">
+            <span className="w-9 h-9 rounded-lg bg-white flex items-center justify-center overflow-hidden"><Image src="/assets/logo.png" alt="Smart Resto" width={30} height={30} className="object-contain" unoptimized /></span>
+            <span className="text-white text-[15px] font-bold tracking-tight">Smart Resto</span>
+          </Link>
 
-        {/* Lang + top bar */}
-        <div className="relative flex items-center justify-between mb-10">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden">
-              <Image src="/assets/logo.png" alt="SmartRestau" width={32} height={32} className="object-contain" unoptimized />
-            </div>
-            <div>
-              <p className="font-black text-white text-sm leading-none">Smart<span className="text-emerald-400">Restau</span></p>
-              <p className="text-[10px] text-gray-600 mt-0.5">{t('copyright')}</p>
+          <div className="mt-10 xl:mt-14 shrink-0">
+            <h2 className={`${headFont} text-[28px] xl:text-[34px] font-extrabold text-white leading-[1.25] tracking-tight max-w-lg`}>
+              {t('tagline')}
+            </h2>
+
+            {/* Live demo */}
+            <div className="mt-8 max-w-lg">
+              <p className="text-[13px] font-semibold text-slate-200">{t('demoTitle')}</p>
+              <p className="text-[12px] text-slate-500 mt-0.5 mb-3">{t('demoSub')} · 🇲🇦 Café de la Plage</p>
+              <div className="flex flex-wrap gap-2">
+                {DEMO_ROLES.map(r => {
+                  const Icon = r.icon
+                  const isLoading = demoLoading === r.role
+                  return (
+                    <button key={r.role} onClick={() => loginAsRole(r)} disabled={demoLoading !== null}
+                      className="group inline-flex items-center gap-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] ring-1 ring-white/10 hover:ring-blue-400/40 ps-2 pe-4 py-2 transition-all active:scale-[0.98] disabled:opacity-60">
+                      <span className={`w-8 h-8 rounded-lg ${ICON_BG[r.color]} flex items-center justify-center`}>
+                        {isLoading ? <Loader2 className="w-4 h-4 text-white animate-spin" /> : <Icon className="w-4 h-4 text-white" />}
+                      </span>
+                      <span className="text-start">
+                        <span className="block text-white text-[13px] font-bold leading-tight">{r.label[lang]}</span>
+                        <span className="block text-slate-400 text-[11px]">{r.sub[lang]}</span>
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-blue-300 rtl:rotate-180 transition-colors" />
+                    </button>
+                  )
+                })}
+              </div>
+              {demoError && (
+                <div className="mt-3 flex items-start gap-2 text-xs text-red-300 bg-red-950/40 border border-red-800/40 rounded-xl px-4 py-2.5">
+                  <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                  {demoError}
+                </div>
+              )}
             </div>
           </div>
-          <div className="flex gap-1">
-            {LANGS.map(l => (
-              <button key={l.code} onClick={() => setLang(l.code)}
-                className={`w-8 h-8 rounded-xl text-base transition-all ${lang === l.code ? 'bg-white/10' : 'opacity-40 hover:opacity-70'}`}>
-                {l.flag}
-              </button>
-            ))}
-          </div>
-        </div>
 
-        {/* Tagline */}
-        <div className="relative mb-8">
-          <p className="text-2xl lg:text-3xl font-black text-white leading-tight max-w-xs">
-            {t('tagline')}
-          </p>
-        </div>
-
-        {/* Demo section */}
-        <div className="relative flex-1">
-          <p className="text-xs font-black text-gray-500 uppercase tracking-widest mb-1">{t('demoTitle')}</p>
-          <p className="text-xs text-gray-600 mb-4">{t('demoSub')} · 🇲🇦 Café de la Plage</p>
-
-          <div className="grid grid-cols-1 gap-2.5">
-            {DEMO_ROLES.map(r => {
-              const Icon = r.icon
-              const isLoading = demoLoading === r.role
-              return (
-                <button key={r.role} onClick={() => loginAsRole(r)} disabled={demoLoading !== null}
-                  className={`group relative bg-white/4 hover:bg-white/7 ring-1 ${CARD_RING[r.color]} rounded-2xl p-4 text-left transition-all active:scale-[0.98] disabled:opacity-60`}>
-                  <div className={`w-9 h-9 rounded-xl ${ICON_BG[r.color]} flex items-center justify-center mb-3 shadow-lg`}>
-                    {isLoading
-                      ? <Loader2 className="w-4 h-4 text-white animate-spin" />
-                      : <Icon className="w-4 h-4 text-white" />}
-                  </div>
-                  <p className="font-bold text-white text-sm leading-snug">{r.label[lang]}</p>
-                  <p className="text-gray-600 text-[11px] mt-0.5">{r.sub[lang]}</p>
-                </button>
-              )
-            })}
-          </div>
-
-          {demoError && (
-            <div className="mt-3 flex items-start gap-2 text-xs text-red-400 bg-red-950/40 border border-red-800/40 rounded-xl px-4 py-2.5">
-              <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-              {demoError}
+          {/* Product preview */}
+          <div className="relative mt-10 flex-1 min-h-0">
+            <div className="absolute inset-x-0 top-0 bottom-0 rounded-t-xl overflow-hidden border border-white/10 border-b-0 bg-slate-900 shadow-[0_-20px_60px_-20px_rgba(59,130,246,0.45)]">
+              <div className="flex items-center gap-1.5 px-3 h-7 bg-slate-800/80 border-b border-white/5" dir="ltr">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                <span className="ms-3 h-4 flex-1 max-w-[200px] rounded bg-white/5 text-[9px] text-slate-500 flex items-center px-2">smartrestau.com/admin</span>
+              </div>
+              <DashboardPreview lang={lang} />
             </div>
-          )}
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950 to-transparent pointer-events-none" />
+          </div>
+        </div>
+      </aside>
+
+      {/* ════════════════ Form panel ════════════════ */}
+      <main className="flex-1 flex flex-col min-h-screen lg:h-screen lg:overflow-y-auto">
+        <div className="flex items-center justify-between px-6 sm:px-10 lg:px-14 pt-5 lg:pt-6 shrink-0">
+          <Link href="/landing" className="flex items-center gap-2 lg:hidden">
+            <Image src="/assets/logo.png" alt="Smart Resto" width={28} height={28} className="rounded-lg object-contain" unoptimized />
+            <span className="text-slate-900 text-sm font-extrabold">Smart Resto</span>
+          </Link>
+          <Link href="/landing" className="hidden lg:inline-flex items-center gap-1.5 text-slate-400 hover:text-slate-600 text-sm font-medium transition-colors">
+            {isRtl ? '→' : '←'} {lang === 'ar' ? 'الصفحة الرئيسية' : lang === 'fr' ? 'Accueil' : 'Home'}
+          </Link>
+          {langPicker}
         </div>
 
-        {/* Copyright footer */}
-        <div className="relative mt-10 pt-6 border-t border-white/5">
-          <p className="text-[11px] text-gray-700">
-            © {new Date().getFullYear()} SmartRestau · 🇲🇦 MA · 🇸🇦 SA · 🇦🇪 AE · 🇸🇳 SN · 🇨🇮 CI · 🇰🇪 KE
-          </p>
-          <p className="text-[10px] text-gray-800 mt-1">All rights reserved · smartrestau.com</p>
-        </div>
-      </div>
-
-      {/* ════════════════ RIGHT — Login form ════════════════ */}
-      <div className="flex items-center justify-center px-6 py-12 lg:px-16">
-        <div className="w-full max-w-sm">
+        <div className="flex-1 flex items-center justify-center px-6 sm:px-10 py-10">
+          <div className="w-full max-w-md">
 
           {forgotMode ? (
             /* ── Forgot password / magic link ── */
             <div className="space-y-6">
               <div>
-                <p className="text-xl font-black text-white">{t('forgotTitle')}</p>
-                <p className="text-sm text-gray-500 mt-1">{t('forgotSub')}</p>
+                <h1 className={`${headFont} text-[26px] font-extrabold text-slate-900 tracking-tight`}>{t('forgotTitle')}</h1>
+                <p className="text-sm text-slate-500 mt-1.5">{t('forgotSub')}</p>
               </div>
 
               {forgotDone ? (
-                <div className="flex items-center gap-3 bg-emerald-950/50 border border-emerald-800/50 rounded-2xl px-5 py-4">
-                  <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
-                  <p className="text-emerald-300 text-sm font-medium">{t('forgotDone')}</p>
+                <div className="flex items-center gap-3 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3.5">
+                  <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" />
+                  <p className="text-emerald-800 text-sm font-medium">{t('forgotDone')}</p>
                 </div>
               ) : forgotError ? (
-                <div className="flex items-center gap-3 bg-red-950/50 border border-red-800/50 rounded-2xl px-5 py-4">
-                  <p className="text-red-300 text-sm font-medium">{forgotError}</p>
+                <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3.5">
+                  <p className="text-red-700 text-sm font-medium">{forgotError}</p>
                 </div>
               ) : (
                 <form onSubmit={handleForgot} className="space-y-3">
                   <div className="relative">
-                    <Mail className={`absolute ${isRtl ? 'right-4' : 'left-4'} top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600`} />
+                    <Mail className={`absolute ${isRtl ? 'right-4' : 'left-4'} top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400`} />
                     <input type="email" required value={forgotEmail} onChange={e => setForgotEmail(e.target.value)}
                       placeholder={t('emailPh')} dir="ltr"
-                      className={`w-full bg-white/5 border border-white/10 text-white rounded-2xl ${isRtl ? 'pr-11 pl-4' : 'pl-11 pr-4'} py-3.5 text-sm placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all`} />
+                      className={`${INPUT} ${isRtl ? 'pr-11 pl-4' : 'pl-11 pr-4'}`} />
                   </div>
                   <button type="submit" disabled={forgotLoading}
-                    className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-3.5 rounded-2xl transition-all flex items-center justify-center gap-2 text-sm">
+                    className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 text-[15px] shadow-sm shadow-blue-600/30">
                     {forgotLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                     {forgotLoading ? t('forgotSending') : t('forgotSend')}
                   </button>
@@ -402,7 +417,7 @@ export default function LoginPage() {
               )}
 
               <button onClick={() => { setForgotMode(false); setForgotDone(false); setForgotEmail('') }}
-                className="text-sm text-gray-600 hover:text-gray-300 transition-colors">
+                className="text-sm text-slate-500 hover:text-slate-800 font-medium transition-colors">
                 {t('back')}
               </button>
             </div>
@@ -410,10 +425,13 @@ export default function LoginPage() {
           ) : (
             /* ── Normal login ── */
             <div className="space-y-6">
+              <div>
+                <span className="inline-block text-[12px] font-semibold text-blue-600 mb-2">{t('adminSub')} 👋</span>
+                <h1 className={`${headFont} text-[28px] sm:text-[32px] font-extrabold text-slate-900 tracking-tight`}>{t('adminTitle')}</h1>
+              </div>
 
-              {/* Error banner */}
               {error && (
-                <div className="flex items-start gap-3 text-sm text-red-400 bg-red-950/40 border border-red-800/40 rounded-2xl px-4 py-3">
+                <div className="flex items-start gap-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
                   <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                   <div>
                     <p>{error}</p>
@@ -421,7 +439,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => { setForgotMode(true); setForgotEmail(email); setShowHint(false) }}
-                        className="mt-1.5 text-xs text-emerald-400 hover:text-emerald-300 underline transition-colors font-semibold"
+                        className="mt-1.5 text-xs text-blue-600 hover:text-blue-700 underline transition-colors font-semibold"
                       >
                         {t('forgotPassword')} →
                       </button>
@@ -431,57 +449,76 @@ export default function LoginPage() {
               )}
 
               <form onSubmit={handleLogin} className="space-y-4">
-                {/* Email */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">{t('email')}</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-1.5">{t('email')}</label>
                   <div className="relative">
-                    <Mail className={`absolute ${isRtl ? 'right-4' : 'left-4'} top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600`} />
+                    <Mail className={`absolute ${isRtl ? 'right-4' : 'left-4'} top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400`} />
                     <input type="email" required value={email} onChange={e => { setEmail(e.target.value); setError(''); setShowHint(false) }}
                       placeholder={t('emailPh')} dir="ltr"
-                      className={`w-full bg-white/5 border border-white/10 text-white rounded-2xl ${isRtl ? 'pr-11 pl-4' : 'pl-11 pr-4'} py-3.5 text-sm placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all`} />
+                      className={`${INPUT} ${isRtl ? 'pr-11 pl-4' : 'pl-11 pr-4'}`} />
                   </div>
                 </div>
 
-                {/* Password */}
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">{t('password')}</label>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-sm font-semibold text-slate-700">{t('password')}</label>
                     <button type="button" onClick={() => { setForgotMode(true); setForgotEmail(email) }}
-                      className="text-xs text-emerald-500 hover:text-emerald-400 transition-colors font-semibold">
+                      className="text-[13px] text-blue-600 hover:text-blue-700 transition-colors font-semibold">
                       {t('forgotPassword')}
                     </button>
                   </div>
                   <div className="relative">
-                    <Lock className={`absolute ${isRtl ? 'right-4' : 'left-4'} top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600`} />
+                    <Lock className={`absolute ${isRtl ? 'right-4' : 'left-4'} top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400`} />
                     <input type={showPw ? 'text' : 'password'} required value={password} onChange={e => { setPassword(e.target.value); setError(''); setShowHint(false) }}
                       placeholder={t('passwordPh')} dir="ltr"
-                      className={`w-full bg-white/5 border border-white/10 text-white rounded-2xl ${isRtl ? 'pr-11 pl-11' : 'pl-11 pr-11'} py-3.5 text-sm placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all`} />
+                      className={`${INPUT} ${isRtl ? 'pr-11 pl-11' : 'pl-11 pr-11'}`} />
                     <button type="button" onClick={() => setShowPw(v => !v)}
-                      className={`absolute ${isRtl ? 'left-4' : 'right-4'} top-1/2 -translate-y-1/2 text-gray-600 hover:text-gray-300 transition-colors`}>
+                      className={`absolute ${isRtl ? 'left-4' : 'right-4'} top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors`}>
                       {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
                 </div>
 
                 <button type="submit" disabled={loading}
-                  className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-3.5 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/30">
+                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 text-[15px] shadow-sm shadow-blue-600/30 ring-1 ring-inset ring-white/10">
                   {loading
                     ? <><Loader2 className="w-4 h-4 animate-spin" />{t('submitting')}</>
-                    : <>{t('submit')}<ArrowRight className="w-4 h-4" /></>}
+                    : <>{t('submit')}<ArrowRight className="w-4 h-4 rtl:rotate-180" /></>}
                 </button>
               </form>
 
-              <p className="text-center text-sm text-gray-600">
+              <p className="text-center text-sm text-slate-500">
                 {t('noAccount')}{' '}
-                <Link href="/signup" className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors">
+                <Link href="/signup" className="text-blue-600 hover:underline font-bold">
                   {t('signup')}
                 </Link>
               </p>
+
+              {/* Demo on mobile (brand panel is hidden there) */}
+              <div className="lg:hidden pt-5 border-t border-slate-100">
+                <p className="text-[13px] font-semibold text-slate-700">{t('demoTitle')}</p>
+                <p className="text-[12px] text-slate-500 mt-0.5 mb-3">{t('demoSub')}</p>
+                <div className="flex flex-wrap gap-2">
+                  {DEMO_ROLES.map(r => {
+                    const Icon = r.icon
+                    return (
+                      <button key={r.role} onClick={() => loginAsRole(r)} disabled={demoLoading !== null}
+                        className="inline-flex items-center gap-2 rounded-xl border border-slate-200 hover:border-blue-300 px-3 py-2 text-[13px] font-semibold text-slate-800 disabled:opacity-60">
+                        <span className={`w-6 h-6 rounded-md ${ICON_BG[r.color]} flex items-center justify-center`}>
+                          {demoLoading === r.role ? <Loader2 className="w-3.5 h-3.5 text-white animate-spin" /> : <Icon className="w-3.5 h-3.5 text-white" />}
+                        </span>
+                        {r.label[lang]}
+                      </button>
+                    )
+                  })}
+                </div>
+                {demoError && <p className="mt-2 text-xs text-red-600">{demoError}</p>}
+              </div>
             </div>
           )}
+          </div>
         </div>
-      </div>
-
+      </main>
     </div>
   )
 }
