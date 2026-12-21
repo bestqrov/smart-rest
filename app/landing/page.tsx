@@ -1,6 +1,9 @@
 "use client"
 
 import Link from 'next/link'
+import { Cairo } from 'next/font/google'
+
+const cairo = Cairo({ subsets: ['arabic'], weight: ['800'] })
 import GulfPricing from './GulfPricing'
 import Image from 'next/image'
 import { useState, useEffect, type ElementType } from 'react'
@@ -975,7 +978,7 @@ export default function LandingPage() {
           <div className="text-center mb-14">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] mb-5">
               {lang === 'ar' ? (
-                <>كل ما يحتاجه نشاطك.<br /><span className="bg-clip-text text-transparent" style={{ backgroundImage: H1_GRADIENT[theme] }}>في نظام واحد.</span></>
+                <span className={cairo.className}>نشاطك <span className="bg-clip-text text-transparent" style={{ backgroundImage: H1_GRADIENT[theme] }}>في نظام واحد</span></span>
               ) : lang === 'fr' ? (
                 <>Tout ce dont votre commerce a besoin.<br /><span className="bg-clip-text text-transparent" style={{ backgroundImage: H1_GRADIENT[theme] }}>Dans un seul OS.</span></>
               ) : (
