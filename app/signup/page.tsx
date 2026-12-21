@@ -322,19 +322,6 @@ function SignupInner() {
             </ul>
           </div>
 
-          {/* KPIs — product facts, not vanity numbers */}
-          <div className="mt-8 grid grid-cols-3 max-w-lg rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm divide-x divide-white/10 rtl:divide-x-reverse shrink-0">
-            {KPIS.map(({ value, key, Icon }) => (
-              <div key={key} className="px-4 py-3">
-                <div className="flex items-center gap-1.5 text-white">
-                  <Icon className="w-3.5 h-3.5 text-blue-300" />
-                  <span className="text-xl font-extrabold tabular-nums">{value}</span>
-                </div>
-                <div className="text-slate-400 text-[11px] mt-0.5">{tx(key, lang)}</div>
-              </div>
-            ))}
-          </div>
-
           {/* Product preview — browser frame bleeding off the bottom edge */}
           <div className="relative mt-8 flex-1 min-h-0">
             <div className="absolute inset-x-0 top-0 bottom-0 rounded-t-xl overflow-hidden border border-white/10 border-b-0 bg-slate-900 shadow-[0_-20px_60px_-20px_rgba(59,130,246,0.45)]">
@@ -497,6 +484,19 @@ function SignupInner() {
               </p>
 
             </form>
+
+            {/* KPIs — product facts, not vanity numbers */}
+            <div className="mt-6 grid grid-cols-3 rounded-2xl border border-slate-200 bg-white divide-x divide-slate-200 rtl:divide-x-reverse">
+              {KPIS.map(({ value, key, Icon }) => (
+                <div key={key} className="px-4 py-3 text-center">
+                  <div className="flex items-center justify-center gap-1.5 text-slate-900">
+                    <Icon className="w-4 h-4 text-blue-600" />
+                    <span className="text-xl font-extrabold tabular-nums">{value}</span>
+                  </div>
+                  <div className="text-slate-500 text-[11px] mt-0.5">{tx(key, lang)}</div>
+                </div>
+              ))}
+            </div>
 
             {/* Trust row */}
             <div className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[12px] text-slate-500">
